@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand palette */
+  --color-ivory: #f8f5f0;
+  --color-charcoal: #1a1a1a;
+  --color-stone: #8a7f72;
+  --color-gold: #c9a96e;
+  --color-gold-soft: #d9bf8a;
+  --color-obsidian: #0d0d0d;
+  --color-linen: #ede8e0;
+
+  /* Semantic */
+  --color-background: var(--color-ivory);
+  --color-foreground: var(--color-charcoal);
+  --color-muted: var(--color-stone);
+  --color-accent: var(--color-gold);
+  --color-surface: var(--color-linen);
+
+  /* Easing */
+  --ease-out-luxe: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-in-out-luxe: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@theme inline {
+  --color-ivory: var(--color-ivory);
+  --color-charcoal: var(--color-charcoal);
+  --color-stone: var(--color-stone);
+  --color-gold: var(--color-gold);
+  --color-gold-soft: var(--color-gold-soft);
+  --color-obsidian: var(--color-obsidian);
+  --color-linen: var(--color-linen);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-muted: var(--color-muted);
+  --color-accent: var(--color-accent);
+  --color-surface: var(--color-surface);
+
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-dm-sans);
+
+  /* Type scale - editorial */
+  --text-display: clamp(3.5rem, 8vw, 7.5rem);
+  --text-headline: clamp(2.25rem, 5vw, 4rem);
+  --text-title: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-body: 1rem;
+  --text-caption: 0.8125rem;
+
+  /* Spacing - generous vertical rhythm */
+  --spacing-section: clamp(5rem, 10vw, 9rem);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.005em;
+  font-feature-settings: "ss01", "kern";
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-obsidian);
+}
+
+/* Editorial display utilities */
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+.label-eyebrow {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+
+/* Gold underline hover (slow draw) */
+.link-luxe {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+.link-luxe::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-out-luxe);
+}
+.link-luxe:hover::after {
+  transform: scaleX(1);
+}
+
+/* Image reveal masks */
+.reveal-mask {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s var(--ease-out-luxe);
+}
+.reveal-mask.in-view {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

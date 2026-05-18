@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(superpowers:writing-plans)",
+      "Bash(npm --version)",
+      "Read(//c/Users/kunal/AI-Projects/**)",
+      "Bash(npx --yes create-next-app@latest kayra-living-website --typescript --tailwind --app --src-dir=false --import-alias=\"@/*\" --eslint --no-turbopack --use-npm --yes)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(npx next *)"
+    ]
+  },
+  "outputStyle": "default",
+  "spinnerTipsEnabled": false
+}
